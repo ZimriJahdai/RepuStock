@@ -1,0 +1,385 @@
+{
+ "schema_version": 1,
+ "diagram_type": "erd",
+ "meta": {
+  "title": "RepuStock: base de datos propuesta",
+  "locale": "es",
+  "output": ".archify/erd-repustock-20261216-180909/erd-repustock.html",
+  "quality_profile": "showcase"
+ },
+ "layout": {
+  "mode": "grid",
+  "gapX": 120,
+  "gapY": 80
+ },
+ "entities": [
+  {
+   "id": "marcas",
+   "label": "marcas",
+   "tag": "catálogo",
+   "row": 0,
+   "col": 0,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "nombre",
+     "type": "varchar(80)",
+     "key": "uk"
+    },
+    {
+     "name": "activo",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "id": "repuestos",
+   "label": "repuestos",
+   "tag": "catálogo",
+   "row": 0,
+   "col": 1,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "codigo",
+     "type": "varchar(40)",
+     "key": "uk"
+    },
+    {
+     "name": "nombre",
+     "type": "varchar(120)"
+    },
+    {
+     "name": "marca_id",
+     "type": "int",
+     "key": "fk",
+     "references": "marcas.id"
+    },
+    {
+     "name": "modelo",
+     "type": "varchar(80)"
+    },
+    {
+     "name": "anio_desde",
+     "type": "smallint?"
+    },
+    {
+     "name": "anio_hasta",
+     "type": "smallint?"
+    },
+    {
+     "name": "posicion",
+     "type": "varchar(30)?"
+    },
+    {
+     "name": "detalle_motor",
+     "type": "varchar(120)?"
+    },
+    {
+     "name": "descripcion",
+     "type": "text?"
+    },
+    {
+     "name": "precio_compra",
+     "type": "numeric(10,2)?"
+    },
+    {
+     "name": "precio_venta_minimo",
+     "type": "numeric(10,2)?"
+    },
+    {
+     "name": "precio_venta_maximo",
+     "type": "numeric(10,2)?"
+    },
+    {
+     "name": "activo",
+     "type": "boolean"
+    },
+    {
+     "name": "creado_en",
+     "type": "timestamptz"
+    },
+    {
+     "name": "actualizado_en",
+     "type": "timestamptz"
+    }
+   ]
+  },
+  {
+   "id": "inventario",
+   "label": "inventario",
+   "tag": "existencias",
+   "row": 0,
+   "col": 2,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "repuesto_id",
+     "type": "int",
+     "key": "fk",
+     "references": "repuestos.id"
+    },
+    {
+     "name": "bodega_id",
+     "type": "int",
+     "key": "fk",
+     "references": "bodegas.id"
+    },
+    {
+     "name": "estado",
+     "type": "enum"
+    },
+    {
+     "name": "cantidad",
+     "type": "int"
+    },
+    {
+     "name": "actualizado_en",
+     "type": "timestamptz"
+    }
+   ]
+  },
+  {
+   "id": "usuarios",
+   "label": "usuarios",
+   "tag": "control",
+   "row": 1,
+   "col": 0,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "nombre",
+     "type": "varchar(120)"
+    },
+    {
+     "name": "correo",
+     "type": "varchar(255)",
+     "key": "uk"
+    },
+    {
+     "name": "clave_hash",
+     "type": "text"
+    },
+    {
+     "name": "activo",
+     "type": "boolean"
+    }
+   ]
+  },
+  {
+   "id": "movimientos",
+   "label": "movimientos",
+   "tag": "control",
+   "row": 1,
+   "col": 1,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "repuesto_id",
+     "type": "int",
+     "key": "fk",
+     "references": "repuestos.id"
+    },
+    {
+     "name": "usuario_id",
+     "type": "int",
+     "key": "fk",
+     "references": "usuarios.id"
+    },
+    {
+     "name": "tipo",
+     "type": "enum"
+    },
+    {
+     "name": "motivo",
+     "type": "enum"
+    },
+    {
+     "name": "cantidad",
+     "type": "int"
+    },
+    {
+     "name": "precio_unitario",
+     "type": "numeric(10,2)?"
+    },
+    {
+     "name": "bodega_origen_id",
+     "type": "int?",
+     "key": "fk",
+     "references": "bodegas.id"
+    },
+    {
+     "name": "estado_origen",
+     "type": "enum?"
+    },
+    {
+     "name": "bodega_destino_id",
+     "type": "int?",
+     "key": "fk",
+     "references": "bodegas.id"
+    },
+    {
+     "name": "estado_destino",
+     "type": "enum?"
+    },
+    {
+     "name": "creado_en",
+     "type": "timestamptz"
+    }
+   ]
+  },
+  {
+   "id": "bodegas",
+   "label": "bodegas",
+   "tag": "existencias",
+   "row": 1,
+   "col": 2,
+   "width": 280,
+   "attributes": [
+    {
+     "name": "id",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "nombre",
+     "type": "varchar(80)",
+     "key": "uk"
+    },
+    {
+     "name": "descripcion",
+     "type": "text?"
+    },
+    {
+     "name": "activo",
+     "type": "boolean"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "id": "rep_marca",
+   "from": "repuestos",
+   "to": "marcas",
+   "label": "es de",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one"
+  },
+  {
+   "id": "inv_rep",
+   "from": "inventario",
+   "to": "repuestos",
+   "label": "existencia de",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one"
+  },
+  {
+   "id": "inv_bod",
+   "from": "inventario",
+   "to": "bodegas",
+   "label": "está en",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one"
+  },
+  {
+   "id": "mov_rep",
+   "from": "movimientos",
+   "to": "repuestos",
+   "label": "mueve",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one"
+  },
+  {
+   "id": "mov_usu",
+   "from": "movimientos",
+   "to": "usuarios",
+   "label": "hecho por",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one"
+  },
+  {
+   "id": "mov_ori",
+   "from": "movimientos",
+   "to": "bodegas",
+   "label": "sale de",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one",
+   "toOptional": true,
+   "identifying": false
+  },
+  {
+   "id": "mov_des",
+   "from": "movimientos",
+   "to": "bodegas",
+   "label": "entra a",
+   "fromCardinality": "many",
+   "fromOptional": true,
+   "toCardinality": "one",
+   "toOptional": true,
+   "identifying": false
+  }
+ ],
+ "cards": [
+  {
+   "dot": "cyan",
+   "title": "Reglas de inventario",
+   "items": [
+    "Una sola fila por repuesto, bodega y estado.",
+    "estado: bueno o dañado.",
+    "La cantidad nunca baja de cero.",
+    "Los repuestos sin ubicar van a una bodega llamada \"Sin bodega\"."
+   ]
+  },
+  {
+   "dot": "amber",
+   "title": "Cómo se guarda un movimiento",
+   "items": [
+    "Entrada: solo bodega y estado de destino.",
+    "Salida: solo bodega y estado de origen.",
+    "Traslado o cambio de estado: origen y destino.",
+    "precio_unitario es opcional y solo se usa en ventas."
+   ]
+  },
+  {
+   "dot": "emerald",
+   "title": "Catálogo",
+   "items": [
+    "id es el código interno; codigo es el del negocio y no se repite.",
+    "Un \"?\" después del tipo indica que el dato es opcional.",
+    "Nada se borra: se marca activo = false."
+   ]
+  }
+ ]
+}

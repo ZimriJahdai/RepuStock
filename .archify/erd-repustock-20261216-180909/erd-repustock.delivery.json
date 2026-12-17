@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "00582013-5d7d-4875-95f9-0f04b2a19624",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/candidate.json",
+  "output": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/erd-repustock.html",
+  "specification": {
+    "sha256": "395575d7a59997efcf3f0d501a6532547ae5a67a939579dc712951eb36184cbe",
+    "bytes": 6807
+  },
+  "artifact": {
+    "sha256": "fbe470310f8e83ce1671f405a519d8aecc3326c483767cb2ccba0f213f7ca3fd",
+    "bytes": 872346
+  }
+}

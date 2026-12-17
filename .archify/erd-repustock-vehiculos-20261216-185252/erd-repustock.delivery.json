@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f9c1d2c4-7646-4ebf-80d1-5e42d847e446",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-vehiculos-20261216-185252/candidate.json",
+  "output": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-vehiculos-20261216-185252/erd-repustock.html",
+  "specification": {
+    "sha256": "7ff6950c0c1523ea01b51b4e8fa65a2125447593359dd31607a71b3137a4864f",
+    "bytes": 7099
+  },
+  "artifact": {
+    "sha256": "091c147396c93bc18cc131016b3e4301d48013cd6a49fac006eeafd3d7edaed2",
+    "bytes": 873268
+  }
+}

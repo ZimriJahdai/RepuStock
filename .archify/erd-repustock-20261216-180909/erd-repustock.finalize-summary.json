@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/candidate.json",
+    "sha256": "395575d7a59997efcf3f0d501a6532547ae5a67a939579dc712951eb36184cbe",
+    "bytes": 6807
+  },
+  "artifact": {
+    "path": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/erd-repustock.html",
+    "sha256": "fbe470310f8e83ce1671f405a519d8aecc3326c483767cb2ccba0f213f7ca3fd",
+    "bytes": 872346
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/erd-repustock.finalize.json",
+    "summaryReceipt": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/erd-repustock.finalize-summary.json",
+    "browserCheckReceipt": "/Users/bjlopez/Desktop/Bilhán/RepuStock/.archify/erd-repustock-20261216-180909/erd-repustock.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-17T00:10:00.969Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-17T00:10:00.969Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3456,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
